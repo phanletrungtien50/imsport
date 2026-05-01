@@ -38,7 +38,13 @@ export type Product = {
     name: string;
     slug: string;
   }[];
-
+  variants?: {
+    id: number;
+    sku: string;
+    size?: string | null;
+    stock_quantity: number;
+    in_stock: boolean;
+  }[];
   // ✅ thêm để hết lỗi
   images?: ProductImage[];
   attributes?: ProductAttribute[];
@@ -51,5 +57,4 @@ export type Product = {
   sku?: string;
   createdAt?: string;
   isVisible?: boolean;
-  
 };

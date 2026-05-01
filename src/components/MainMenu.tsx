@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { FiChevronRight, FiChevronLeft, FiX } from "react-icons/fi";
 import type { CategoryNode } from "../types/category";
 import { getCategoryTree } from "../api/category.api";

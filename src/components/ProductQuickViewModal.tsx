@@ -34,7 +34,7 @@ export default function ProductQuickViewModal({ product, onClose }: Props) {
     if (!selectedSize) return;
 
     addToCart({
-      productId: product.id,
+      productId: Number(product.id),
       name: product.name,
       image,
       price: product.price,
@@ -117,9 +117,7 @@ export default function ProductQuickViewModal({ product, onClose }: Props) {
             {/* SIZE */}
             {product.variants && product.variants.length > 0 && (
               <div className="mb-6">
-                <label className="block text-sm mb-2 font-medium">
-                  Size:
-                </label>
+                <label className="block text-sm mb-2 font-medium">Size:</label>
 
                 <div className="flex flex-wrap gap-2">
                   {product.variants.map((v) => {
@@ -132,7 +130,7 @@ export default function ProductQuickViewModal({ product, onClose }: Props) {
                         disabled={!v.in_stock}
                         onClick={() =>
                           setSelectedSize((prev) =>
-                            prev === v.size ? null : v.size
+                            prev === v.size ? null : (v.size ?? null),
                           )
                         }
                         className={`

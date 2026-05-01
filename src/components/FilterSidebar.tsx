@@ -164,7 +164,7 @@ export default function FilterSidebar(props: FilterSidebarProps) {
   const rightPct = 100 - ((currentMax - MIN) / (MAX - MIN)) * 100;
   const fmt = (v: number) => v.toLocaleString("vi-VN");
 
-  const handlesClose = currentMax - currentMin <= MIN_GAP * 1.2;
+
 
   // helpers to convert clientX -> value
   const clientXToValue = (clientX: number) => {
@@ -177,22 +177,6 @@ export default function FilterSidebar(props: FilterSidebarProps) {
     return Math.round(raw / STEP) * STEP;
   };
 
-  // pointer drag handlers for custom handles
-  const startDrag = (handle: "min" | "max", pointerId: number | undefined) => (startEv: PointerEvent) => {
-    setActiveHandle(handle);
-    const onMove = (ev: PointerEvent) => {
-      const v = clientXToValue(ev.clientX);
-      if (handle === "min") handleRangeMin(v);
-      else handleRangeMax(v);
-    };
-    const onUp = (ev: PointerEvent) => {
-      setActiveHandle(null);
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-    };
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-  };
 
   // attach pointerstart from React onPointerDown to call setPointerCapture and add window listeners
   const handlePointerDownOnHandle = (handle: "min" | "max") => (e: React.PointerEvent) => {
@@ -208,7 +192,7 @@ export default function FilterSidebar(props: FilterSidebarProps) {
       if (handle === "min") handleRangeMin(v);
       else handleRangeMax(v);
     };
-    const onUp = (ev: PointerEvent) => {
+    const onUp = (__ev: PointerEvent) => {
       try { el?.releasePointerCapture?.(e.pointerId); } catch { }
       setActiveHandle(null);
       window.removeEventListener("pointermove", onMove);

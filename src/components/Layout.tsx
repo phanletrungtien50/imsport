@@ -4,7 +4,6 @@ import { Outlet } from "react-router-dom";
 import Header from "./Header";
 import MainMenu from "./MainMenu";
 import Footer from "./Footer";
-import BackToTopButton from "./BackToTopButton";
 
 export default function Layout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
